@@ -24,11 +24,11 @@ def get_context_base(chrom, pos, offset):
 prot_seqs = read_fasta('/home6/gmdougla/projects/aa_distance/human_variants/nonsyn_snvs/gencode_w_snv.faa')
 considered_proteins = set(list(prot_seqs.keys()))
 
-snvfiles = os.listdir('/home6/gmdougla/projects/aa_distance/human_variants/nonsyn_snvs/by_chrom/')
+snvfiles = os.listdir('/home6/gmdougla/projects/aa_distance/human_variants/nonsyn_snvs/by_chrom_filt/')
 snv_tabs = []
 for snvfile in snvfiles:
 
-    snv_tab = pd.read_csv('/home6/gmdougla/projects/aa_distance/human_variants/nonsyn_snvs/by_chrom/' + snvfile, sep='\t', header=0)
+    snv_tab = pd.read_csv('/home6/gmdougla/projects/aa_distance/human_variants/nonsyn_snvs/by_chrom_filt/' + snvfile, sep='\t', header=0)
     snv_tabs.append(snv_tab)
 
 snv_tab = pd.concat(snv_tabs, ignore_index=True)

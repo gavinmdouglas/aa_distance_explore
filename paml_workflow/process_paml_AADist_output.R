@@ -25,7 +25,7 @@ compute_model_ranks <- function(df, measure_col) {
   return(out_df)
 }
 
-intab <- read.table(file="/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/combined_output.tsv.gz",
+intab <- read.table(file="/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/combined_output.tsv.gz",
                     header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
 # Ignore coarse DMS custom results, as I decided to just focus on the better version.
@@ -33,7 +33,7 @@ intab <- read.table(file="/Users/gavin/Drive/research/aa_distance/aa_distance_ze
 intab <- intab[! intab$distance_type %in% c("proteinGym_mean_standard_score_rsa_weighted", "proteinGym_median_robust_score_rsa_weighted",
                                             "proteinGym_rsa_median_ex2005_style", "proteinGym_rsa_mean_ex2005_style", "proteinGym_rsa_mean_custom"), ]
 
-metric_id_map <- read.table('/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
+metric_id_map <- read.table('/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
                             header=TRUE, sep='\t', stringsAsFactors = FALSE, row.names=1)
 
 intab$distance_type <- sub('-', '.', intab$distance_type)
@@ -49,10 +49,8 @@ if (length(which(is.na(intab$distance_type))) > 0) {
 # Convert subsample to integer.
 intab$subsample_num <- as.integer(gsub("subsample", "", intab$subsample))
 
-
-
 # Add in number of sequences and codons per alignment. Number of codons will be used as n for calculating BIC.
-alignment_info <- read.table(file="/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/subsampled_alignment_info.tsv.gz",
+alignment_info <- read.table(file="/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/subsampled_alignment_info.tsv.gz",
                              header=TRUE, sep="\t", stringsAsFactors = FALSE)
 alignment_info[which(alignment_info$Group == 'Strep'), 'Group'] <- 'Streptococcus'
 
@@ -85,7 +83,7 @@ combined_only_11_20[combined_only_11_20$distance_type == "DEX", "distance_type"]
 subset_11_20 <- subset_11_20[-which(subset_11_20$distance_type %in% combined_metrics_to_rm), ]
 
 # Add in results for standard M0 model too, which is the standard model without AAdist.
-M0_results <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/M0_combined_output.tsv.gz",
+M0_results <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/M0_combined_output.tsv.gz",
                          header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
 M0_results[M0_results$lineage == 'Strep', 'lineage'] <- 'Streptococcus'
@@ -127,18 +125,24 @@ subset_miyata_grantham_1_10 <- compute_model_ranks(df = subset_miyata_grantham_1
 subset_miyata_grantham_1_10$distance_type <- gsub(' \\(orig.\\)', '\\ (original\\)', subset_miyata_grantham_1_10$distance_type)
 subset_miyata_grantham_1_10$distance_type <- gsub(' \\(recalc.\\)', '\\ (recalculated\\)', subset_miyata_grantham_1_10$distance_type)
 
+# Omega should not be output when AADist is run (despite it being in output file, so set to NA to avoid confusion).
+subset_1_10[subset_1_10$distance_type != "Standard M0 (no AAdist)", "omega"] <- NA
+subset_11_20[subset_11_20$distance_type != "Standard M0 (no AAdist)", "omega"] <- NA
+combined_only_11_20[combined_only_11_20$distance_type != "Standard M0 (no AAdist)", "omega"] <- NA
+subset_miyata_grantham_1_10[subset_miyata_grantham_1_10$distance_type != "Standard M0 (no AAdist)", "omega"] <- NA
+
 write.table(x=subset_1_10,
-            gzfile("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples1_10.tsv.gz"),
+            gzfile("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples1_10.tsv.gz"),
             sep="\t", quote=FALSE, row.names=FALSE, col.names=TRUE)
 
 write.table(x=subset_11_20,
-            gzfile("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples11_20.tsv.gz"),
+            gzfile("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples11_20.tsv.gz"),
             sep="\t", quote=FALSE, row.names=FALSE, col.names=TRUE)
 
 write.table(x=combined_only_11_20,
-            gzfile("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_combined_metrics_subsamples11_20.tsv.gz"),
+            gzfile("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_combined_metrics_subsamples11_20.tsv.gz"),
             sep="\t", quote=FALSE, row.names=FALSE, col.names=TRUE)
 
 write.table(x=subset_miyata_grantham_1_10,
-            gzfile("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_miyata_grantham_subsamples1_10.tsv.gz"),
+            gzfile("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_miyata_grantham_subsamples1_10.tsv.gz"),
             sep="\t", quote=FALSE, row.names=FALSE, col.names=TRUE)

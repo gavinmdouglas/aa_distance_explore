@@ -1,6 +1,6 @@
 import csv
 
-with open('/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/proteinGym/focal_dms_score_type.csv', 'r') as f:
+with open('/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/proteinGym/focal_dms_score_type.csv', 'r') as f:
     csv_reader = csv.DictReader(f)
 
     for line in csv_reader:

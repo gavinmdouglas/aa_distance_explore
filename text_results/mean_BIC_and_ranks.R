@@ -7,7 +7,7 @@ library(cowplot)
 # This package is needed to get italicized genera names as facet labels:
 library(ggtext) 
 
-subset_1_10 <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples1_10.tsv.gz",
+subset_1_10 <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples1_10.tsv.gz",
                           header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
 mean(subset_1_10$Model_rank[subset_1_10$distance_type == "DMS-EX"])
@@ -42,13 +42,12 @@ mean(subset_1_10$BIC[subset_1_10$distance_type == "DMS-EX"])
 mean(subset_1_10$BIC[subset_1_10$distance_type == "EX"])
 
 
-combined_only_11_20 <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_combined_metrics_subsamples11_20.tsv.gz",
+combined_only_11_20 <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_combined_metrics_subsamples11_20.tsv.gz",
                                   header=TRUE, sep="\t", stringsAsFactors = FALSE)
 mean(combined_only_11_20$Model_rank[combined_only_11_20$distance_type == "DEX (DMS-EX + EX)"])
 
 
-
-subset_11_20 <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples11_20.tsv.gz",
+subset_11_20 <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples11_20.tsv.gz",
                            header=TRUE, sep="\t", stringsAsFactors = FALSE)
 mean(subset_11_20$Model_rank[subset_11_20$distance_type == "DEX"])
 table(subset_11_20$Model_rank[subset_11_20$distance_type == "DEX"])

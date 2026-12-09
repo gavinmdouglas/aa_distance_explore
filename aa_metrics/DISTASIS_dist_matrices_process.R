@@ -41,18 +41,18 @@ check_symmetrical <- function(mat) {
   }
 }
 
-aa_map <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/aa_map.tsv.gz',
+aa_map <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/aa_map.tsv.gz',
                      sep = '\t', header = TRUE, stringsAsFactors = FALSE, row.names = 3)
 
-metric_id_map <- read.table('/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
+metric_id_map <- read.table('/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
                             header=TRUE, sep='\t', stringsAsFactors = FALSE, row.names=1)
 
-focal_sim_files <- c("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/proteinGym_rsa_median_custom.tsv.gz",
-                     "/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/ex.tsv.gz",
-                     "/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/VHSE.tsv.gz",
-                     "/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/miyata_orig.tsv.gz",
-                     "/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/AAOntology-PCs_Others.tsv.gz",
-                     "/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/demask.tsv.gz")
+focal_sim_files <- c("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/proteinGym_rsa_median_custom.tsv.gz",
+                     "/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/ex.tsv.gz",
+                     "/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/VHSE.tsv.gz",
+                     "/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/miyata_orig.tsv.gz",
+                     "/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/AAOntology-PCs_Others.tsv.gz",
+                     "/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/demask.tsv.gz")
 
 aas <- sort(rownames(aa_map))
 
@@ -140,7 +140,7 @@ for (focal_combo_i in seq_along(focal_combinations)) {
   eigenvalues <- distasis_output$res4Splus$eigValues
   
   write.table(x = eigenvalues,
-              file = paste0("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/DISTATIS_working/eigenvalues/", focal_combo_name, ".txt"),
+              file = paste0("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/DISTATIS_working/eigenvalues/", focal_combo_name, ".txt"),
               quote = FALSE, col.names = FALSE, row.names = FALSE)
 
   factor_scores <- data.frame(distasis_output$res4Splus$F)
@@ -148,7 +148,7 @@ for (focal_combo_i in seq_along(focal_combinations)) {
   factor_scores$amino_acids <- aas
   factor_scores <- factor_scores[, c("amino_acids", orig_col)]
   write.table(x = factor_scores,
-              file = paste0("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/DISTATIS_working/factor_scores/", focal_combo_name, ".tsv"),
+              file = paste0("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/DISTATIS_working/factor_scores/", focal_combo_name, ".tsv"),
               quote = FALSE, col.names = TRUE, row.names = FALSE, sep = "\t")
   
   # Keep factors for positive eigenvalues.
@@ -176,7 +176,7 @@ for (focal_combo_i in seq_along(focal_combinations)) {
   out_tab$similarity <- 1 - transform_to_range(out_tab$similarity)
   
   write.table(x = out_tab,
-              file = gzfile(paste0("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/", "DISTATIS_", focal_combo_name, ".tsv.gz")),
+              file = gzfile(paste0("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/", "DISTATIS_", focal_combo_name, ".tsv.gz")),
               quote = FALSE, col.names = TRUE, row.names = FALSE, sep = "\t")
 
 }

@@ -1,6 +1,6 @@
 rm(list = ls(all.names = TRUE))
 
-source('~/Drive/ncsu/aa_selection/github_repo/folding_selection/aa_metrics/aa_pairwise_diff_func.R')
+source('~/OneDrive/research/aa_distance/aa_distance_explore/aa_metrics/aa_pairwise_diff_func.R')
 
 # Compute variants of Grantham and miyata distances.
 
@@ -13,7 +13,7 @@ source('~/Drive/ncsu/aa_selection/github_repo/folding_selection/aa_metrics/aa_pa
 # Then use updated polarity and volume vectors to get the Grantham and Miyata-like values, 
 # based on mean and SD normalization, respectively, but also with min-max distances.
 
-grantham_properties <- read.table('/Users/gavin/Drive/ncsu/aa_selection/data/aa_physiochem_metrics/literature_data/Grantham1974_Table1_properties.tsv',
+grantham_properties <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/literature_data/Grantham1974_Table1_properties.tsv.gz',
                                   header = TRUE, sep = '\t',
                                   stringsAsFactors = FALSE, row.names = 1)
 
@@ -34,10 +34,10 @@ miyata_minmax <- pairwise_diff_normalized(tab = grantham_properties[, c('polarit
                                           normtype = "minmax")
 
 # Then read in updated variables.
-polarity <- read.table('/Users/gavin/Drive/ncsu/aa_selection/data/aa_physiochem_metrics/literature_data/polarity_mean_minmax.tsv',
+polarity <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/literature_data/polarity_mean_minmax.tsv.gz',
                        header = TRUE, sep = '\t', stringsAsFactors = FALSE, row.names = 1)
 
-volume <- read.table('/Users/gavin/Drive/ncsu/aa_selection/data/aa_physiochem_metrics/literature_data/Tsai2002_Table3_volumes.tsv',
+volume <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/literature_data/Tsai2002_Table3_volumes.tsv.gz',
                        header = TRUE, sep = '\t', stringsAsFactors = FALSE)
 volume <- volume[which(! is.na(volume$AA)), ]
 rownames(volume) <- volume$AA
@@ -49,17 +49,21 @@ rownames(updated_properties) <- rownames(grantham_properties)
 
 custom_grantham_mean_norm <- pairwise_diff_normalized(tab = updated_properties,
                                                       normtype = "mean_diff",
-                                                      set_mean_100 = TRUE)
+                                                      set_mean_100 = TRUE,
+                                                      sig_digits = 4)
 
 custom_grantham_minmax <- pairwise_diff_normalized(tab = updated_properties,
                                                   normtype = "minmax",
-                                                  set_mean_100 = TRUE)
+                                                  set_mean_100 = TRUE,
+                                                  sig_digits = 4)
 
 custom_miyata_sd_norm <- pairwise_diff_normalized(tab = updated_properties[, c('p', 'v')],
-                                                  normtype = "sd_diff")
+                                                  normtype = "sd_diff",
+                                                  sig_digits = 4)
 
 custom_miyata_minmax <- pairwise_diff_normalized(tab = updated_properties[, c('p', 'v')],
-                                                normtype = "minmax")
+                                                normtype = "minmax",
+                                                sig_digits = 4)
 
 # Add all these output tables to a single list, with names as keys.
 output_tabs <- list(
@@ -74,7 +78,7 @@ output_tabs <- list(
 
 for (key in names(output_tabs)) {
   write.table(x = output_tabs[[key]],
-              file = paste0('/Users/gavin/Drive/ncsu/aa_selection/data/aa_physiochem_metrics/distances/',
+              file = paste0('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/distances/',
                             key, '.tsv'),
               sep = '\t',
               col.names = NA,

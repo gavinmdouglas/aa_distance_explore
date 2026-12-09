@@ -1,14 +1,14 @@
 rm(list = ls(all.names = TRUE))
 
 # Compute correlations mean preferences vs. minor allele frequencies for each amino acid pair.
-metrics_map <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
+metrics_map <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
                           sep = '\t', header = TRUE, stringsAsFactors = FALSE, row.names = 1)
 
-aa_sim_metrics <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/combined_symmetric_prepped_similarity_metrics.tsv.gz",
+aa_sim_metrics <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/combined_symmetric_prepped_similarity_metrics.tsv.gz",
                              header=TRUE, sep = "\t", stringsAsFactors = FALSE, row.names = 1, check.names = FALSE)
 
 # Compute correlations mean preferences vs. minor allele frequencies for each amino acid pair.
-asymmetric_metrics <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/asymmetric_similarity_consistent.tsv.gz",
+asymmetric_metrics <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/asymmetric_similarity_consistent.tsv.gz",
                                  header=TRUE, sep = "\t", stringsAsFactors = FALSE, check.names = FALSE)
 
 rownames(asymmetric_metrics) <- apply(asymmetric_metrics[, c('ref_aa', 'mut_aa')], 1, function(x) {
@@ -27,7 +27,7 @@ asymmetric_metrics$miyata_symmetric <- aa_sim_metrics[rownames(asymmetric_metric
 asymmetric_metrics$blosum62_symmetric <- aa_sim_metrics[rownames(asymmetric_metrics), 'blosum62.prob']
 asymmetric_metrics$vtml200_symmetric <- aa_sim_metrics[rownames(asymmetric_metrics), 'vtml200.prob']
 
-sub_tab_filt <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/ecoli_variants/parsed_allelome_variants_w_prefs_dssp_w_anc_prep.tsv.gz',
+sub_tab_filt <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/ecoli_variants/parsed_allelome_variants_w_prefs_dssp_w_anc_prep.tsv.gz',
                         header = TRUE, sep = '\t', stringsAsFactors = FALSE)
 
 sub_tab_filt$log10_AF <- log10(sub_tab_filt$AF)
@@ -66,6 +66,10 @@ mean_and_prop_rare_by_aa_combo <- function(indf,
 subtab_filt_asymmetric_buried <- mean_and_prop_rare_by_aa_combo(indf = sub_tab_filt[sub_tab_filt$RSA_group == "buried", ], min_freq = 10)
 subtab_filt_asymmetric_exposed <- mean_and_prop_rare_by_aa_combo(indf = sub_tab_filt[sub_tab_filt$RSA_group == "exposed", ], min_freq = 10)
 
+aa_combos_passed <- intersect(subtab_filt_asymmetric_buried$aa_combo, subtab_filt_asymmetric_exposed$aa_combo)
+subtab_filt_asymmetric_buried <- subtab_filt_asymmetric_buried[subtab_filt_asymmetric_buried$aa_combo %in% aa_combos_passed, ]
+subtab_filt_asymmetric_exposed <- subtab_filt_asymmetric_exposed[subtab_filt_asymmetric_exposed$aa_combo %in% aa_combos_passed, ]
+
 subtab_filt_asymmetric <- rbind(subtab_filt_asymmetric_buried, subtab_filt_asymmetric_exposed)
 subtab_filt_asymmetric$RSA_group <- c(rep("buried", nrow(subtab_filt_asymmetric_buried)), rep("exposed", nrow(subtab_filt_asymmetric_exposed)))
 
@@ -73,7 +77,7 @@ subtab_filt_asymmetric$dms_ex_both_naive <- c(subtab_filt_asymmetric_buried$dms.
 
 rownames(subtab_filt_asymmetric) <- paste(subtab_filt_asymmetric$aa_combo, subtab_filt_asymmetric$RSA_group, sep = "_")
 
-combined_buried_exposed <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/proteinGym_asymmetric_concat_rsa_group_similarity.tsv.gz',
+combined_buried_exposed <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/proteinGym_asymmetric_concat_rsa_group_similarity.tsv.gz',
                                       header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
 rownames(combined_buried_exposed) <- paste(combined_buried_exposed$ref_aa, combined_buried_exposed$mut_aa, combined_buried_exposed$rsa_group, sep = "_")
@@ -130,15 +134,15 @@ for (AF_var in AF_vars) {
     } else if (metric == "mut_only") {
       metric_coef <- "NA"
       RSA_group_coef <- "NA"
-      mainly_transitions_coef <- cf["mainly_transitions"]
+      mainly_transitions_coef <- cf["mainly_transitionsYes"]
     } else if (metric == "no_metric") {
       metric_coef <- "NA"
       RSA_group_coef <- cf["RSA_groupexposed"]
-      mainly_transitions_coef <- cf["mainly_transitions"]
+      mainly_transitions_coef <- cf["mainly_transitionsYes"]
     } else {
       metric_coef <- cf[metric_name]
       RSA_group_coef <- cf["RSA_groupexposed"]
-      mainly_transitions_coef <- cf["mainly_transitions-CpG transition"]
+      mainly_transitions_coef <- cf["mainly_transitionsYes"]
     }
     
     data.frame(AF_var = AF_var,
@@ -158,5 +162,5 @@ for (AF_var in AF_vars) {
 results <- do.call(rbind, results_raw)
 
 write.table(x=results,
-            file=gzfile('~/Drive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/ecoli_variants/ecoli_pref_vs_AF_model_results.tsv.gz'),
+            file=gzfile('~/OneDrive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/ecoli_variants/ecoli_pref_vs_AF_model_results.tsv.gz'),
             sep = '\t', quote = FALSE, row.names = FALSE, col.names = TRUE)

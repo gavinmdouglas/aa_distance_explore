@@ -6,12 +6,12 @@ library(ggplot2)
 library(ggrepel)
 library(ggtext)
 
-by_aa_scaled <- read.table('/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/codon_exchangeabilities_prepped_scaled.tsv.gz',
+by_aa_scaled <- read.table('/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/codon_exchangeabilities_prepped_scaled.tsv.gz',
                            sep = '\t', header = TRUE, stringsAsFactors = FALSE, row.names = 1, check.names = FALSE)
 
 by_aa_scaled <- by_aa_scaled[-which(rownames(by_aa_scaled) == "DEX"), ]
    
-clean_to_group <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
+clean_to_group <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
                              sep = '\t', header = TRUE, stringsAsFactors = FALSE, row.names = 2)
 
 row_labels <- rownames(by_aa_scaled)
@@ -40,7 +40,7 @@ raw_heatmap <- ComplexHeatmap::Heatmap(matrix = as.matrix(by_aa_scaled),
 
 pca_workflow <- function(in_scaled_matrix) {
  
-  PCA_metrics <- prcomp(in_scaled_matrix, center = FALSE, scale. = FALSE)
+  PCA_metrics <- prcomp(in_scaled_matrix, center = TRUE, scale. = FALSE)
   eigenvalues <- PCA_metrics$sdev ** 2
   percent_explained <- sprintf('%.1f', eigenvalues / sum(eigenvalues) * 100)
   
@@ -80,21 +80,13 @@ pca_workflow <- function(in_scaled_matrix) {
                         theme(panel.grid = element_blank(),
                               plot.margin = margin(1, 1, 1, 1, "cm"))
   
+  percent_explained <- (eigenvalues / sum(eigenvalues)) * 100
   
-  
-  return(list(PCs=PC1_vs_PC2, loadings=loadings_plot))
+  return(list(PCs=PC1_vs_PC2, loadings=loadings_plot, percent_explained=percent_explained))
 }
 
 # First, calculate full PCA with all measures tested.
 PC1_vs_PC2_full_out <- pca_workflow(by_aa_scaled)
-
-# Decided to remove these too as they are major outliers that dominate the PCA, despite being minor metrics:
-by_aa_scaled <- by_aa_scaled[! rownames(by_aa_scaled) %in% c("CSW", "EMPAR", "Conf. (AA-Ont.)", "Comp. (AA-Ont.)",
-                                                             "RvC (charge)", "RvC (Zhang)", "Venkatarajan"), ]
-
-PC1_vs_PC2_subset_out <- pca_workflow(by_aa_scaled)
-PC1_vs_PC2_subset <- PC1_vs_PC2_subset_out$PCs
-PC1_vs_PC2_subset_loadings <- PC1_vs_PC2_subset_out$loadings
 
 group_legend <- Legend(
   labels = names(group_colours),
@@ -116,19 +108,46 @@ heatmap_row <- plot_grid(grid.grabExpr(draw(raw_heatmap,
                                             heatmap_legend_side = "right",
                                             annotation_legend_side = "right")),
                          labels = 'a')
+
+broken_stick <- numeric()
+for (i in 1:19) {
+  val <- 0
+  for (j in i:19) {
+    val <- val + (1 / j)
+  }
+  
+  broken_stick <- c(broken_stick, val)
+}
+broken_stick <- broken_stick / sum(broken_stick)
+broken_stick <- broken_stick * 100
+
+scree_df <- data.frame(PC = 1:19,
+                       observed = PC1_vs_PC2_full_out$percent_explained[1:19],
+                       broken_stick = broken_stick)
+
+scree_plot <- ggplot(scree_df, aes(x = PC)) +
+  geom_col(aes(y = observed), size=2, fill = "cornflowerblue") +
+  geom_errorbar(aes(ymin = bs_lower, ymax = bs_upper), colour = "black", width = 0.3) +
+  geom_point(aes(y = broken_stick), colour = "black", shape = 1, size = 1.5) +
+  scale_x_continuous(breaks = 1:19) +
+  theme_bw() +
+  labs(x = "Principal component", y = "Variance explained (%)") +
+  theme(panel.grid = element_blank()) +
+  expand_limits(y = 0)
+
 pca_row <- plot_grid(PC1_vs_PC2_subset, PC1_vs_PC2_subset_loadings,
                      labels = c('b', 'c'))
 combined_plot <- plot_grid(heatmap_row, pca_row, ncol = 1, rel_heights = c(1.5, 1))
 combined_plot
 ggsave(plot = combined_plot,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Main_measure_similarity.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Main_measure_similarity.pdf',
        dpi = 600,
        width = 11.5,
        height = 13)
 
 full_PCA_plot <- plot_grid(PC1_vs_PC2_full_out$PCs, PC1_vs_PC2_full_out$loadings, labels = c('a', 'b'), nrow=2)
 ggsave(plot = full_PCA_plot,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Supp_measure_PCA_full.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Supp_measure_PCA_full.pdf',
        dpi = 600,
        width = 7,
        height = 14)

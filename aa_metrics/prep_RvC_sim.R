@@ -1,6 +1,6 @@
 rm(list = ls(all.names = TRUE))
 
-RvC_files <- list.files("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_RvC",
+RvC_files <- list.files("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_RvC",
                         pattern = "RvC.*\\.tsv\\.gz", full.names = TRUE)
 
 for (RvC_file in RvC_files) {
@@ -21,7 +21,7 @@ for (RvC_file in RvC_files) {
   }
   
   
-  outfile <- paste0('/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_RvC/prepped_similarity_consistent/',
+  outfile <- paste0('/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/',
                     metric, '.tsv')
   write.table(x = intab, file = outfile, quote = FALSE, col.names = TRUE, row.names = FALSE, sep = "\t")
   

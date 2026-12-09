@@ -1,10 +1,10 @@
 rm(list = ls(all.names = TRUE))
 
-aa_sim_metrics <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/combined_symmetric_prepped_similarity_metrics.tsv.gz",
+aa_sim_metrics <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/combined_symmetric_prepped_similarity_metrics.tsv.gz",
                              header=TRUE, sep = "\t", stringsAsFactors = FALSE, row.names = 1, check.names = FALSE)
 
 # Compute correlations mean preferences vs. minor allele frequencies for each amino acid pair.
-asymmetric_metrics <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/asymmetric_similarity_consistent.tsv.gz",
+asymmetric_metrics <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/asymmetric_similarity_consistent.tsv.gz",
                                  header=TRUE, sep = "\t", stringsAsFactors = FALSE, check.names = FALSE)
 
 rownames(asymmetric_metrics) <- apply(asymmetric_metrics[, c('ref_aa', 'mut_aa')], 1, function(x) {
@@ -23,7 +23,7 @@ asymmetric_metrics$miyata_symmetric <- aa_sim_metrics[rownames(asymmetric_metric
 asymmetric_metrics$blosum62_symmetric <- aa_sim_metrics[rownames(asymmetric_metrics), 'blosum62.prob']
 asymmetric_metrics$vtml200_symmetric <- aa_sim_metrics[rownames(asymmetric_metrics), 'vtml200.prob']
 
-sub_tab_filt <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/human_variants/human_snvs_w_prefs_dssp_anc_aa_prep.tsv.gz',
+sub_tab_filt <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/human_variants/human_snvs_w_prefs_dssp_anc_aa_prep.tsv.gz',
                         header = TRUE, sep = '\t', stringsAsFactors = FALSE)
 
 sub_tab_filt$log10_AF <- log10(sub_tab_filt$AF)
@@ -75,7 +75,7 @@ subtab_filt_asymmetric$RSA_group <- c(rep("buried", nrow(subtab_filt_asymmetric_
 
 rownames(subtab_filt_asymmetric) <- paste(subtab_filt_asymmetric$aa_combo, subtab_filt_asymmetric$RSA_group, sep = "_")
 
-combined_buried_exposed <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/proteinGym_asymmetric_concat_rsa_group_similarity.tsv.gz',
+combined_buried_exposed <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/proteinGym_asymmetric_concat_rsa_group_similarity.tsv.gz',
                                       header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
 rownames(combined_buried_exposed) <- paste(combined_buried_exposed$ref_aa, combined_buried_exposed$mut_aa, combined_buried_exposed$rsa_group, sep = "_")
@@ -164,5 +164,5 @@ for (AF_var in AF_vars) {
 results <- do.call(rbind, results_raw)
 
 write.table(x=results,
-            file=gzfile('~/Drive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/human_variants/human_pref_vs_AF_model_results.tsv.gz'),
+            file=gzfile('~/OneDrive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/human_variants/human_pref_vs_AF_model_results.tsv.gz'),
             sep = '\t', quote = FALSE, row.names = FALSE, col.names = TRUE)

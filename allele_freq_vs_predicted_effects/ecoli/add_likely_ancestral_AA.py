@@ -4,10 +4,10 @@ import sys
 import pandas as pd
 import csv
 
-prot_id_map = pd.read_csv('/Users/gavin/Drive/research/aa_distance/data/Ecoli_focal_seq_id_map.txt',
+prot_id_map = pd.read_csv('/Users/gavin/OneDrive/research/aa_distance/data/Ecoli_focal_seq_id_map.txt',
                           sep=' ', header=None, index_col=1)
 
-intab = pd.read_csv('~/Drive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/ecoli_variants/parsed_allelome_variants_w_prefs_dssp.tsv.gz',
+intab = pd.read_csv('~/OneDrive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/ecoli_variants/parsed_allelome_variants_w_prefs_dssp.tsv.gz',
                     sep='\t', compression='gzip', header=0)
 
 intab['Blattner'] = intab['protein'].map(prot_id_map[0])
@@ -25,7 +25,7 @@ for bnumber in unique_blattner:
 
     subtab.index = subtab['pos']
 
-    allelome_filepath = "/Users/gavin/Drive/research/aa_distance/polarize_allelome/data/allelome_w_relatives/" + bnumber + ".csv.gz"
+    allelome_filepath = "/Users/gavin/OneDrive/research/aa_distance/polarize_allelome/data/allelome_w_relatives/" + bnumber + ".csv.gz"
     with gzip.open(allelome_filepath, 'rt') as in_fh:
         headerline = in_fh.readline().strip().split(',')
         consensus_aa_idx = headerline.index('consensus_AAseq')
@@ -63,5 +63,5 @@ for bnumber in unique_blattner:
     prepped_df[bnumber] = subtab
 
 combined_df = pd.concat(prepped_df.values())
-combined_df.to_csv('~/Drive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/ecoli_variants/parsed_allelome_variants_w_prefs_dssp_w_anc.tsv.gz',
+combined_df.to_csv('~/OneDrive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/ecoli_variants/parsed_allelome_variants_w_prefs_dssp_w_anc.tsv.gz',
                    index=False, compression='gzip', sep='\t')

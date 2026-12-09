@@ -1,7 +1,7 @@
 rm(list = ls(all.names = TRUE))
 
 # Polarize mutations in human table and output final table.
-human_tab <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/human_variants/human_snvs_w_prefs_dssp_anc_aa.tsv.gz',
+human_tab <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/human_variants/human_snvs_w_prefs_dssp_anc_aa.tsv.gz',
                         header = TRUE, sep = '\t', stringsAsFactors = FALSE)
 
 # Polarize mutations to get unfolded AF spectrum.
@@ -11,6 +11,7 @@ human_tab_forward$derived_aa <- human_tab_forward$alt_aa
 human_tab_forward$AF <- human_tab_forward$variant_count / human_tab_forward$sample_count
 
 human_tab_backward <- human_tab[which(human_tab$alt_aa == human_tab$unambig_ancestral_AA), ]
+human_tab_backward[, c('vespag', 'vespag_sum_scaled', 'thermoMPNN', 'rasp')] <- NA
 human_tab_backward$anc_aa <- human_tab_backward$alt_aa
 human_tab_backward$variant_count <- human_tab_backward$sample_count - human_tab_backward$variant_count
 human_tab_backward$derived_aa <- human_tab_backward$ref_aa
@@ -39,5 +40,5 @@ length(unique(human_tab$ensembl_protein))
 min(human_tab$sample_count)
 
 write.table(human_tab,
-            file = gzfile('~/Drive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/human_variants/human_snvs_w_prefs_dssp_anc_aa_prep.tsv.gz'),
+            file = gzfile('~/OneDrive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/human_variants/human_snvs_w_prefs_dssp_anc_aa_prep.tsv.gz'),
             sep = '\t', quote = FALSE, row.names = FALSE, col.names = TRUE)

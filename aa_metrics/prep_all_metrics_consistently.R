@@ -1,6 +1,6 @@
 rm(list = ls(all.names = TRUE))
 
-source('~/Drive/research/aa_distance/aa_distance_explore/aa_metrics/aa_radical_vs_cons_define.R')
+source('~/OneDrive/research/aa_distance/aa_distance_explore/aa_metrics/aa_radical_vs_cons_define.R')
 
 transform_to_range <- function(numbers, min_val = 0.01, max_val = 0.99) {
   input_min <- min(numbers)
@@ -23,7 +23,7 @@ for (aa1 in names(charge_sub_change)) {
 
 charge_sub_tab <- do.call(rbind, charge_sub_raw)
 write.table(x = charge_sub_tab,
-            file = gzfile("~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_RvC/RvC_charge.tsv.gz"),
+            file = gzfile("~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_RvC/RvC_charge.tsv.gz"),
             quote = FALSE, sep = '\t', col.names = TRUE, row.names = FALSE)
 
 # By polarity/volume.
@@ -37,7 +37,7 @@ for (aa1 in names(polarity_volume_sub_change)) {
 
 polarity_volume_sub_tab <- do.call(rbind, polarity_volume_sub_raw)
 write.table(x = polarity_volume_sub_tab,
-            file = gzfile("~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_RvC/RvC_polarity_volume_Zhang2000.tsv.gz"),
+            file = gzfile("~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_RvC/RvC_polarity_volume_Zhang2000.tsv.gz"),
             quote = FALSE, sep = '\t', col.names = TRUE, row.names = FALSE)
 
 all_aa <- sort(unique(charge_sub_tab$aa1))
@@ -66,28 +66,28 @@ dist_file_to_consistent_simfile <- function(dist_file) {
   out_tab$similarity <- -1 * out_tab$similarity
   out_tab$similarity <- transform_to_range(out_tab$similarity)
   
-  outfile <- paste0('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/', filebase, '.tsv.gz')
+  outfile <- paste0('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/', filebase, '.tsv.gz')
   
   write.table(x = out_tab, file = gzfile(outfile), quote = FALSE, sep = '\t', col.names = TRUE, row.names = FALSE)
   
   return('Finished.')
 }
 
-dist_files <- list.files('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/distances',
+dist_files <- list.files('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/distances',
                                   pattern='.tsv.gz$', full.names = TRUE)
 
 unique(sapply(dist_files, dist_file_to_consistent_simfile))
 
 
 # Now do a similar procedure for the similarity matrices, but based on just max-scaling.
-sim_files <- list.files('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/similarities',
+sim_files <- list.files('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/similarities',
                         pattern='.tsv.gz$', full.names = TRUE)
 
 # Add JTT, WAG, and LG here, as they have similar interpretation despite being sub matrices.
 sim_files <- c(sim_files,
-               '~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/sub_matrices/jtt.tsv.gz',
-               '~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/sub_matrices/wag.tsv.gz',
-               '~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/sub_matrices/lg.tsv.gz')
+               '~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/sub_matrices/jtt.tsv.gz',
+               '~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/sub_matrices/wag.tsv.gz',
+               '~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/sub_matrices/lg.tsv.gz')
 
 sim_raw <- list()
 
@@ -119,7 +119,7 @@ unique(sapply(names(sim_raw),
                 out_tab <- out_tab[which(out_tab$aa1 != out_tab$aa2), ]
                 out_tab$similarity <- transform_to_range(out_tab$similarity)
                 
-                outfile <- paste0('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/', x, '.tsv.gz')
+                outfile <- paste0('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/', x, '.tsv.gz')
                 
                 write.table(x = out_tab, file = gzfile(outfile), quote = FALSE, sep = '\t', col.names = TRUE, row.names = FALSE)
                 
@@ -131,7 +131,7 @@ unique(sapply(names(sim_raw),
 # Finally, read through substitution matrices (BLOMSUM62 and VTML200), and
 # convert to probabilities from log-odds, and then write out.
 # BLOSUM62
-blosum62 <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/sub_matrices/blosum62.txt.gz',
+blosum62 <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/sub_matrices/blosum62.txt.gz',
                        header = TRUE, sep = '\t', row.names = 1, check.names = FALSE)
 
 blosum62 <- blosum62[all_aa, all_aa]
@@ -147,11 +147,11 @@ blosum62_prob_long <- blosum62_prob_long[, c('aa1', 'aa2', 'blosum62_prob')]
 blosum62_prob_long <- blosum62_prob_long[which(blosum62_prob_long$aa1 != blosum62_prob_long$aa2), ]
 
 write.table(x = blosum62_prob_long,
-                   file = gzfile('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/blosum62.prob.tsv.gz'),
+                   file = gzfile('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/blosum62.prob.tsv.gz'),
                    quote = FALSE, sep = '\t', col.names = TRUE, row.names = FALSE)
 
 # VTML200
-vtml200 <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/sub_matrices/vtml200.txt.gz',
+vtml200 <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/sub_matrices/vtml200.txt.gz',
                        header = TRUE, sep = ' ', comment.char="#", row.names = 1, check.names = FALSE)
 
 vtml200 <- vtml200[all_aa, all_aa]
@@ -167,5 +167,5 @@ vtml200_prob_long <- vtml200_prob_long[, c('aa1', 'aa2', 'vtml200_prob')]
 vtml200_prob_long <- vtml200_prob_long[which(vtml200_prob_long$aa1 != vtml200_prob_long$aa2), ]
 
 write.table(x = vtml200_prob_long,
-                   file = gzfile('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/vtml200.prob.tsv.gz'),
+                   file = gzfile('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/vtml200.prob.tsv.gz'),
                    quote = FALSE, sep = '\t', col.names = TRUE, row.names = FALSE)

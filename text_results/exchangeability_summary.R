@@ -2,7 +2,7 @@ rm(list = ls(all.names = TRUE))
 
 library(reshape2)
 
-by_aa_scaled <- read.table('/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/codon_exchangeabilities_prepped_scaled.tsv.gz',
+by_aa_scaled <- read.table('/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/codon_exchangeabilities_prepped_scaled.tsv.gz',
                            sep = '\t', header = TRUE, stringsAsFactors = FALSE, row.names = 1, check.names = FALSE)
 
 sort(colMeans(by_aa_scaled))

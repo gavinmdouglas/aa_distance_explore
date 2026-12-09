@@ -1,22 +1,20 @@
 import os
 import gzip
 
-outdir = '/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/paml_format_dist_consistent'
+outdir = '/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/paml_format_dist_consistent'
 
 aa_order = ['A', 'R', 'N', 'D', 'C', 'Q', 'E', 'G', 'H', 'I', 'L', 'K',
             'M', 'F', 'P', 'S', 'T', 'W', 'Y', 'V']
 
 short_to_tri = {}
-with gzip.open('/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/aa_map.tsv.gz', 'rt') as aa_map_fh:
+with gzip.open('/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/aa_map.tsv.gz', 'rt') as aa_map_fh:
     aa_map_fh.readline()
     for line in aa_map_fh:
         line = line.strip().split('\t')
         short_to_tri[line[2]] = line[1]
 
 # Needed to uncomment the folders to run (and ran one at a time, as needed)
-sim_folder = "/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent"
-# sim_folder = "/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_RvC/prepped_similarity_consistent"
-# sim_folder = "/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/DISTATIS_working/prepped_similarity_consistent"
+sim_folder = "/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent"
 
 sim_files = os.listdir(sim_folder)
 sim_files = [f for f in sim_files if f.endswith('.tsv.gz')]
@@ -36,9 +34,6 @@ for sim_file in sim_files:
     outfile = sim_file.replace('.tsv.gz', '.txt')
     sim_name = sim_file.split('.')[0]
 
-    # if not sim_name.startswith('DISTATIS_'):
-    #     continue
-
     with open(os.path.join(outdir, outfile), 'w') as out_fh:
         for aa1 in aa_order:
             outline = []
@@ -48,7 +43,8 @@ for sim_file in sim_files:
                         out_fh.write(' '.join(outline) + '\n')
                         break
                 else:
-                    outline.append(f'{dist[(aa1, aa2)]:.4f}')
+                    mean_dist = (dist[(aa1, aa2)] + dist[(aa2, aa1)]) / 2.0
+                    outline.append(f'{mean_dist:.4f}')
 
         out_fh.write('\n')
         out_fh.write(' '.join(aa_order) + '\n')

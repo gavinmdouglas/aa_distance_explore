@@ -146,7 +146,17 @@ python ~/scripts/aa_distance_explore/allele_freq_vs_predicted_effects/human/comb
 	> ~/projects/aa_distance/human_variants/nonsyn_snvs/human_snvs_w_prefs.tsv
 
 gzip ~/projects/aa_distance/human_variants/nonsyn_snvs/human_snvs_w_prefs.tsv
+
 ```
+
+For convenience in terms of how I developed the pipeline, I wrote a separate script for adding preferneces and DSSP values to this table, which is hardcoded and writes to `/home6/gmdougla/projects/aa_distance/human_variants/nonsyn_snvs/human_snvs_w_prefs_dssp.tsv.gz`.
+
+```
+python scripts/aa_distance_explore/allele_freq_vs_predicted_effects/human/combine_subs_prefs_and_dssp_human.py
+```
+
+
+
 
 Also get a table of mean exchangeability per site per preference type,
 split by whether the site is always invariant or is segregating (at any frequency).
