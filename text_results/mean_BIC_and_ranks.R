@@ -12,6 +12,8 @@ subset_1_10 <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distanc
 
 mean(subset_1_10$Model_rank[subset_1_10$distance_type == "DMS-EX"])
 mean(subset_1_10$Model_rank[subset_1_10$distance_type == "EX"])
+mean(subset_1_10$Model_rank[subset_1_10$distance_type == "DeMaSk"])
+
 
 # Get mean difference in BIC (and SD).
 bic_diff <- numeric()
@@ -37,9 +39,10 @@ mean(subset_1_10$BIC[subset_1_10$distance_type == "EX" & subset_1_10$lineage == 
 mean(subset_1_10$BIC[subset_1_10$distance_type == "DMS-EX" & subset_1_10$lineage == "Streptococcus"])
 mean(subset_1_10$BIC[subset_1_10$distance_type == "EX" & subset_1_10$lineage == "Streptococcus"])
 
-
 mean(subset_1_10$BIC[subset_1_10$distance_type == "DMS-EX"])
 mean(subset_1_10$BIC[subset_1_10$distance_type == "EX"])
+
+mean(subset_1_10$BIC[subset_1_10$distance_type == "DMS-EX"]) - mean(subset_1_10$BIC[subset_1_10$distance_type == "EX"])
 
 
 combined_only_11_20 <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_combined_metrics_subsamples11_20.tsv.gz",

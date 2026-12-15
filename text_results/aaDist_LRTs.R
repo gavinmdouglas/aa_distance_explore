@@ -1,6 +1,6 @@
 rm(list = ls(all.names = TRUE))
 
-subset_11_20 <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples11_20.tsv.gz",
+subset_11_20 <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples11_20.tsv.gz",
                            header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
 subsamples <- unique(subset_11_20$subsample_num)
@@ -25,3 +25,5 @@ LRT_all_combined$BH <- p.adjust(LRT_all_combined$LRT_p, "BH")
 table(LRT_all_combined$distance_type[LRT_all_combined$BH >= 0.05])
 tab <- table(LRT_all_combined$distance_type, LRT_all_combined$BH < 0.05)
 prop.table(tab, 1)
+
+which(prop.table(tab, 1)[, 1] > 0)

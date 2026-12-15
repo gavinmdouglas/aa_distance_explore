@@ -20,8 +20,6 @@ for (i in 1:nrow(PC_tab)) {
   }
 }
 
-PC_dist$amino_a
-
 write.table(x = PC_dist,
             file=gzfile('/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/distances/Venkatarajan2001.tsv.gz'),
             sep = '\t', col.names = NA, row.names = TRUE, quote = FALSE)

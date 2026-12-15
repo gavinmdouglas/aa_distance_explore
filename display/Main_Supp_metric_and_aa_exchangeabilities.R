@@ -77,7 +77,7 @@ aa_median_vs_mad_plot <- ggplot(aa_summary, aes(x = median, y = mad, label = lab
   labs(x = "Median scaled exchangeability",
        y = "Median absolute deviation\nin scaled exchangeability") +
   theme(panel.grid = element_blank()) +
-  ylim(c(0.25, 1.1)) +
+  ylim(c(0.25, 1.25)) +
   xlim(c(-2, 1))
 
 
@@ -179,7 +179,7 @@ combined_plot <- plot_grid(heatmap_row,
                            nrow=2, rel_heights = c(2, 1))
 
 ggsave(plot = combined_plot,
-       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Main_measure_similarity.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Main_Figure1_measure_similarity.pdf',
        dpi = 600,
        width = 11.5,
        height = 13)

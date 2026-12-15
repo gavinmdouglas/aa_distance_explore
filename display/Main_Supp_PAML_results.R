@@ -7,7 +7,7 @@ library(cowplot)
 # This package is needed to get italicized genera names as facet labels:
 library(ggtext) 
 
-clean_to_group <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
+clean_to_group <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
                              sep = '\t', header = TRUE, stringsAsFactors = FALSE, row.names = 2)
 
 clean_to_group["Standard M0", 'Grouping'] <- 'No amino acid distance'
@@ -17,19 +17,19 @@ group_colours <- c("Physicochemical/structural" = "black",
                    "Radical vs. conservative"  = "#D55E00",
                    "No amino acid distance" = "grey50")
 
-subset_1_10 <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples1_10.tsv.gz",
+subset_1_10 <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples1_10.tsv.gz",
                           header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
-subset_11_20 <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples11_20.tsv.gz",
+subset_11_20 <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/focal_out_subsamples11_20.tsv.gz",
                             header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
 subset_1_10[subset_1_10$distance_type == "Standard M0 (no AAdist)", 'distance_type'] <- "Standard M0"
 subset_11_20[subset_11_20$distance_type == "Standard M0 (no AAdist)", 'distance_type'] <- "Standard M0"
 
-combined_only_11_20 <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_combined_metrics_subsamples11_20.tsv.gz",
+combined_only_11_20 <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_combined_metrics_subsamples11_20.tsv.gz",
                                   header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
-subset_miyata_grantham_1_10 <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_miyata_grantham_subsamples1_10.tsv.gz",
+subset_miyata_grantham_1_10 <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/PAML_workflow/other_out_miyata_grantham_subsamples1_10.tsv.gz",
                                           header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
 # Set factors of distance metrics by mean rank, and set lineage factors.
@@ -135,21 +135,21 @@ a_vs_b_scatterplot <- ggplot(data = subset_11_20[subset_11_20$distance_type == "
 
 # Write out plots.
 ggsave(plot = subset_1_10_rank_plot,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Main_model_rank_subsample1-10.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Main_Figure2_model_rank_subsample1-10.pdf',
        width = 8, height = 6, useDingbats = FALSE)
 
 ggsave(plot = grantham_miyata_rank_plot,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Supp_Grantham_Miyata_model_rank_subsample1-10.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Supp_Grantham_Miyata_model_rank_subsample1-10.pdf',
        width = 8, height = 6, useDingbats = FALSE)
 
 ggsave(plot = combined_only_11_20_rank_plot,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Supp_combined_metrics_model_rank_subsample11-20.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Supp_combined_metrics_model_rank_subsample11-20.pdf',
        width = 8, height = 6, useDingbats = FALSE)
 
 ggsave(plot = subset_11_20_rank_plot,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Main_metrics_model_rank_subsample11-20.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Main_Figure3_metrics_model_rank_subsample11-20.pdf',
        width = 8, height = 6, useDingbats = FALSE)
 
 ggsave(plot = a_vs_b_scatterplot,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Main_a_vs_b_custom_metric.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Main_Figure4_a_vs_b_custom_metric.pdf',
        width = 3.5, height = 3.5, useDingbats = FALSE)

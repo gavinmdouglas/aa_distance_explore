@@ -1,7 +1,7 @@
 # Prepare table of all similarity (including others converted to similarity) measures
 # that have been made symmetric. Doing so to make it easy to loop over all metrics.
 
-tmp_in <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/AAOntology-PCs_ASA_Volume.tsv.gz",
+tmp_in <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/AAOntology-PCs_ASA_Volume.tsv.gz",
                      header=TRUE, sep = '\t', stringsAsFactors = FALSE)
 
 rownames(tmp_in) <- sapply(1:nrow(tmp_in), function(i) {
@@ -10,9 +10,9 @@ rownames(tmp_in) <- sapply(1:nrow(tmp_in), function(i) {
 
 aa_sim_metrics <- tmp_in[, -c(1, 2, 3), drop = FALSE]
 
-sim_files <- list.files("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent", pattern=".tsv.gz")
+sim_files <- list.files("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent", pattern=".tsv.gz")
 
-simfile_dir <- rep("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/", length(sim_files))
+simfile_dir <- rep("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/prepped_similarity_consistent/", length(sim_files))
 
 for (i in 1:length(sim_files)) {
   sim_file <- sim_files[i]
@@ -61,7 +61,7 @@ for (i in 1:length(sim_files)) {
 }
 
 write.table(x = aa_sim_metrics,
-            file = gzfile("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/combined_symmetric_prepped_similarity_metrics.tsv.gz"),
+            file = gzfile("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/combined_symmetric_prepped_similarity_metrics.tsv.gz"),
             sep = "\t",
             col.names = NA,
             row.names = TRUE,
@@ -69,7 +69,7 @@ write.table(x = aa_sim_metrics,
 
 # Also create a table with re-ordered columns and with clean names.
 # Output as DISTANCE, as this is how the measures are generally discussed.
-metrics_map <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
+metrics_map <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
                           sep = '\t', header = TRUE, stringsAsFactors = FALSE, row.names = 1)
 
 colnames(aa_sim_metrics) <- sub('\\.prob$', '', colnames(aa_sim_metrics))
@@ -115,7 +115,7 @@ aa_sim_metrics <- aa_sim_metrics[, measure_order]
 aa_dist_metrics <- 1 - aa_sim_metrics
 
 write.table(x = aa_dist_metrics,
-            file = gzfile("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/all_distance_measures_symmetric.tsv.gz"),
+            file = gzfile("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/all_distance_measures_symmetric.tsv.gz"),
             sep = "\t",
             col.names = NA,
             row.names = TRUE,

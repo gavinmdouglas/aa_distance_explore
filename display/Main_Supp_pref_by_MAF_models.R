@@ -6,12 +6,12 @@ rm(list = ls(all.names = TRUE))
 
 library(ggplot2)
 
-ecoli <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/ecoli_variants/ecoli_pref_vs_AF_model_results.tsv.gz',
+ecoli <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/ecoli_variants/ecoli_pref_vs_AF_model_results.tsv.gz',
                     header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
 ecoli$species <- "Escherichia coli"
 
-human <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/human_variants/human_pref_vs_AF_model_results.tsv.gz',
+human <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/allele_freq_vs_predicted_effects/human_variants/human_pref_vs_AF_model_results.tsv.gz',
                     header=TRUE, sep="\t", stringsAsFactors = FALSE)
 human$species <- "Human"
 
@@ -77,7 +77,7 @@ focal_af_models <- ggplot(data = tab_focal, aes(x = adjusted_rsquared, y=metric_
                                              expand = expansion(mult = c(0, 0.1)))
 
 ggsave(plot = focal_af_models,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Main_focal_metrics_mean_AF_models.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Main_Figure6_focal_metrics_mean_AF_models.pdf',
        width = 7, height = 4, device=cairo_pdf)
 
 
@@ -104,7 +104,7 @@ supp_focal_prop_rare_models <- ggplot(data = supp_focal, aes(x = adjusted_rsquar
                      expand = expansion(mult = c(0, 0.1)))
 
 ggsave(plot = supp_focal_prop_rare_models,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Supp_focal_metrics_prop_rare_models.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Supp_focal_metrics_prop_rare_models.pdf',
        width = 7, height = 4, device=cairo_pdf)
 
 
@@ -125,11 +125,11 @@ supp_af_models <- ggplot(data = supp_af, aes(x = adjusted_rsquared, y=metric_cle
   theme_bw() +
   labs(x = expression(paste("Adjusted ", R^2)), y = "Model") +
   theme(strip.background = element_blank()) +
-  scale_x_continuous(limits = c(-0.05, NA),
+  scale_x_continuous(limits = c(0, NA),
                      expand = expansion(mult = c(0, 0.1)))
 
 ggsave(plot = supp_af_models,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Supp_broader_mean_AF_models.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Supp_broader_mean_AF_models.pdf',
        width = 7, height = 6, device=cairo_pdf)
 
 
@@ -149,9 +149,9 @@ supp_prop_rare_models <- ggplot(data = supp_prop_rare, aes(x = adjusted_rsquared
   theme_bw() +
   labs(x = expression(paste("Adjusted ", R^2)), y = "Model") +
   theme(strip.background = element_blank()) +
-  scale_x_continuous(limits = c(-0.05, NA),
+  scale_x_continuous(limits = c(0, NA),
                      expand = expansion(mult = c(0, 0.1)))
 
 ggsave(plot = supp_prop_rare_models,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Supp_broader_mean_prop_rare_models.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Supp_broader_mean_prop_rare_models.pdf',
        width = 7, height = 6, device=cairo_pdf)

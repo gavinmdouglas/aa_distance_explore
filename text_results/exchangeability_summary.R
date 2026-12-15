@@ -9,7 +9,6 @@ sort(colMeans(by_aa_scaled))
 
 
 # Perform pairwise correlation between all variables.
-
 cor_matrix <- cor(t(by_aa_scaled), method = "spearman")
 
 cor_long <- melt(cor_matrix, varnames = c("metric1", "metric2"), value.name = "rho")

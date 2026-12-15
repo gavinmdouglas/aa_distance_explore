@@ -6,7 +6,7 @@ library(ggplot2)
 # This is meant to show the overall shift in exchangeability in buried vs. exposed sites, as well as the 
 # differences in exchangeability for amino acid pairs depending on the direction.
 
-combined_buried_exposed <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/proteinGym_asymmetric_concat_rsa_group_similarity.tsv.gz',
+combined_buried_exposed <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/proteinGym_asymmetric_concat_rsa_group_similarity.tsv.gz',
                                       header=TRUE, sep="\t", stringsAsFactors = FALSE)
 
 buried_tab <- combined_buried_exposed[combined_buried_exposed$rsa_group == "buried", ]
@@ -58,5 +58,5 @@ buried_vs_exposed <- ggplot(combined_tab, aes(x = dms.ex_exposed, y = dms.ex_bur
                             theme_bw() 
 
 ggsave(plot = buried_vs_exposed,
-       filename = '~/Drive/research/aa_distance/aa_distance_ms/display/Main_asymmetric_DMS-EX_by_burial_status.pdf',
+       filename = '~/OneDrive/research/aa_distance/aa_distance_ms/display/Main_Figure5_asymmetric_DMS-EX_by_burial_status.pdf',
        width = 5, height = 5, device=cairo_pdf)

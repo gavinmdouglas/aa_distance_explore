@@ -1,14 +1,14 @@
 rm(list = ls(all.names = TRUE))
 
-aa_map <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/aa_map.tsv.gz',
+aa_map <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/aa_map.tsv.gz',
                      sep = '\t', header = TRUE, stringsAsFactors = FALSE, row.names = 3)
 aa_map$long_w_letter <- stringr::str_to_title(paste0(aa_map$full, ' (', rownames(aa_map), ')'))
 aa_map$long_w_letter <- sub(' Acid ', ' acid ', aa_map$long_w_letter)
 
-metrics_map <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
+metrics_map <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/metrics_raw_to_clean.tsv.gz',
                           sep = '\t', header = TRUE, stringsAsFactors = FALSE, row.names = 1)
 
-tab <- read.table('~/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/codon_exchangeabilities.tsv.gz',
+tab <- read.table('~/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/codon_exchangeabilities.tsv.gz',
                   sep = '\t', header = TRUE, stringsAsFactors = FALSE, row.names = 1)
 
 tab <- tab[, -which(colnames(tab) == 'num_nonsyn_single')]
@@ -43,5 +43,5 @@ by_aa_scaled <- t(scale(by_aa, center = TRUE, scale = TRUE))
 # by_aa_scaled["Graur stability index", ] <- by_aa_scaled["Graur stability index", ] * -1
 
 write.table(x = by_aa_scaled,
-            file=gzfile('/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/codon_exchangeabilities_prepped_scaled.tsv.gz'),
+            file=gzfile('/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/codon_exchangeabilities_prepped_scaled.tsv.gz'),
             sep = '\t', col.names = NA, row.names = TRUE, quote = FALSE)

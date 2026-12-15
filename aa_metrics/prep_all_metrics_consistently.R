@@ -112,9 +112,9 @@ unique(sapply(names(sim_raw),
                 
                 intab <- intab[all_aa, all_aa]
 
-                intab$aa2 <- rownames(intab)
-                out_tab <- reshape2::melt(intab, id.vars='aa2')
-                colnames(out_tab) <- c('aa2', 'aa1', 'similarity')
+                intab$aa1 <- rownames(intab)
+                out_tab <- reshape2::melt(intab, id.vars='aa1')
+                colnames(out_tab) <- c('aa1', 'aa2', 'similarity')
                 out_tab <- out_tab[, c('aa1', 'aa2', 'similarity')]
                 out_tab <- out_tab[which(out_tab$aa1 != out_tab$aa2), ]
                 out_tab$similarity <- transform_to_range(out_tab$similarity)

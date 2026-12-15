@@ -2,19 +2,19 @@ rm(list = ls(all.names = TRUE))
 
 # Prepare table of all asymmetric metrics (as similarities).
 
-proteinGym_metrics <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/proteinGym_asymmetric_similarity.tsv.gz",
+proteinGym_metrics <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/proteinGym_asymmetric_similarity.tsv.gz",
                                  header=TRUE, sep = "\t", stringsAsFactors = FALSE, check.names = FALSE)
 
-ex <-  read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/literature_data/ex_asymmetric.tsv.gz",
+ex <-  read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/literature_data/ex_asymmetric.tsv.gz",
                   header=TRUE, sep = "\t", stringsAsFactors = FALSE, check.names = FALSE)
 
 # Rows are WT
 # Columns are variant
-demask <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/literature_data/demask.txt",
+demask <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/literature_data/demask.txt",
                      header=TRUE, sep = "\t", stringsAsFactors = FALSE, check.names = FALSE)
 rownames(demask) <- colnames(demask)
 
-epstein <- read.table("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/aa_metrics/distances/epstein.tsv.gz",
+epstein <- read.table("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/aa_metrics/distances/epstein.tsv.gz",
                       header=TRUE, sep = "\t", stringsAsFactors = FALSE, check.names = FALSE, row.names = 1)
 
 # Swap in reverse sub score for missing EX values.
@@ -84,7 +84,7 @@ asymmetric_vals$ex_demask <- transform_to_range(rowMeans(asymmetric_vals[, c("ex
 asymmetric_vals$dms.ex_ex_demask <- transform_to_range(rowMeans(asymmetric_vals[, c("dms.ex_weighted", "ex", "demask")], na.rm = TRUE))
 
 write.table(x = asymmetric_vals,
-            file = gzfile("/Users/gavin/Drive/research/aa_distance/aa_distance_zenodo/asymmetric_similarity_consistent.tsv.gz"),
+            file = gzfile("/Users/gavin/OneDrive/research/aa_distance/aa_distance_zenodo/asymmetric_similarity_consistent.tsv.gz"),
             sep = "\t",
             col.names = TRUE,
             row.names = FALSE,

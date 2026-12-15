@@ -53,7 +53,7 @@ colour_y_labels <- function(in_df) {
 }
 
 M0_param <- subset_11_20[subset_11_20$distance_type == "Standard M0 (no AAdist)", ]
-subset_11_20_noM0 <- subset_11_20[subset_11_20$distance_type != "Standard M0", ]
+subset_11_20_noM0 <- droplevels(subset_11_20[subset_11_20$distance_type != "Standard M0", ])
 subset_11_20_noM0 <- colour_y_labels(subset_11_20_noM0)
 y_colours_11_20_noM0 <- group_colours[clean_to_group[levels(subset_11_20_noM0$distance_type), 'Grouping']]
 
