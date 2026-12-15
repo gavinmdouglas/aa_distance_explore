@@ -10,14 +10,14 @@ Then parsed out Gencode protein sequences that match RaSP sequences. Keep only o
 
 ```
 # First, to get RaSP protein FASTA.
-pythonaa_distance_explore/allele_freq_vs_predicted_effects/human/rasp_human_seqs_to_fasta.py
+python aa_distance_explore/allele_freq_vs_predicted_effects/human/rasp_human_seqs_to_fasta.py
 gzip aa_distance/prerun_struc_prefs/rasp_preds_alphafold_UP000005640_9606_HUMAN_v2.fasta
 
 # Then to run main command.
 python rasp_seqs_vs_gencode.py
 ```
 
-That command produced 'gencode.v45.pc_translations_rasp.fa' below, which contains the Gencode proteins of interest (intersecting with RaSP predictions).
+That command produced 'gencode.v45.pc_translations_rasp.fa', which contains the Gencode proteins of interest (intersecting with RaSP predictions).
 
 2. Parse non-synonymous mutations per chromosome
 
@@ -71,6 +71,8 @@ awk -F'\t' 'NR>1 && ($7!=0 || $8!=0)' get_sitefilters_cmds.log
 
 Then subset the parsed tables to PASS sites only:
 ```
+mkdir by_chrom_filt
+
 for chrfile in ~/aa_distance/human_variants/gnomAD_v4.1/sitefilters/*.tsv.gz; do
 	basefile=$( basename $chrfile )
 	echo $basefile
@@ -94,7 +96,7 @@ python ~/aa_distance_explore/allele_freq_vs_predicted_effects/human/prep_gencode
 
 5. Infer amino acid preferences per site
 
-Infer amino acid preferences per site based on consensus sequences, with VespaG and RaSP.
+Infer amino acid preferences per site based on consensus sequences, with VespaG, RaSP, and ThermoMPNN.
 
 VespaG threw error due to X residues. Ran this command to convert all X residues to M (which were in the beginning of sequence). Note that predictions for these sites should be skipped, just added to get it working. Also replaced all 'U' residues with 'C' (which again was just to get VespaG running, and predictions for these sites were ignored in downstream analyses). Written to `gencode_w_snv_noambig.faa`.
 
@@ -172,7 +174,7 @@ Variants were polarized against chimpanzee, gorilla, and Sumatran orangutan usin
 That workflow ends by adding the ancestral amino acid to the table from above, producing 'human_snvs_w_prefs_dssp_anc_aa.tsv.gz'.
 
 
-9. Prepare final table
+9. Prepare final table and fit models
 
 ```
 human_prep_final_snv_anc_table.R

@@ -67,7 +67,7 @@ Output table written to "parsed_allelome_variants_w_prefs_dssp.tsv.gz".
 
 5. Polarized variants with outgroups
 
-The variants were polarized using outgroup amino acid states with the workflow described in the "polarize_allele_workflows" sections of our Zenodo repository. We provide this separately as we wanted this workflow to be modular, as we expect this polarization step could be useful for many other analyses.
+The variants were polarized using outgroup amino acid states with the workflow described in the "polarize_allele_workflows" section of our Zenodo repository. We provide this separately as we wanted this workflow to be modular, as we expect this polarization step could be useful for many other analyses.
 
 We used the script `add_likely_ancestral_AA.py` to add in the ancestral amino acid to the table, producing `parsed_allelome_variants_w_prefs_dssp_w_anc.tsv.gz`.
 
